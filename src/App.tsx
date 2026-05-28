@@ -10,6 +10,7 @@ import {
   Eye, EyeOff, Home, FileText, CreditCard, CircleUser, Globe
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { Analytics } from '@vercel/analytics/react';
 
 import { FullScreenMapTracking } from './features/map-tracking/FullScreenMapTracking';
 import { ComingSoon } from './components/ComingSoon';
@@ -2000,7 +2001,8 @@ import SettingsPage from './components/SettingsPage';
 
 const App: React.FC = () => {
   return (
-    <Routes>
+    <>
+      <Routes>
       {/* Public Routes - Start with Auth Page */}
       <Route path="/" element={<UnifiedAuthPage />} />
       <Route path="/login" element={<UnifiedAuthPage />} />
@@ -2029,6 +2031,8 @@ const App: React.FC = () => {
       {/* Legacy hash routes - Redirect to login */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <Analytics />
+    </>
   );
 };
 
